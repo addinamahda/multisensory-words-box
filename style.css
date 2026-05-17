@@ -86,6 +86,45 @@ h1, h2, h3 {
 }
 
 /* Home Screen */
+.home-title {
+    font-size: 4rem;
+    color: var(--primary);
+    margin-bottom: 10px;
+    background: linear-gradient(45deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-align: center;
+}
+
+.home-subtitle {
+    font-size: 1.4rem;
+    color: var(--text-light);
+    margin-bottom: 40px;
+    font-weight: 500;
+    text-align: center;
+}
+
+.game-room-card {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, var(--secondary), #f43f5e);
+    color: white;
+    min-height: 80px;
+    font-size: 2rem;
+}
+
+.home-buttons-container {
+    margin-top: 50px;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+.home-buttons-container .btn {
+    min-width: 200px;
+}
+
 .grade-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -220,6 +259,7 @@ h1, h2, h3 {
     box-shadow: 0 5px 15px rgba(0,0,0,0.1);
     color: var(--primary);
     user-select: none;
+    touch-action: none;
 }
 
 .draggable-letter:active {
@@ -301,35 +341,7 @@ h1, h2, h3 {
     background: linear-gradient(90deg, var(--primary), var(--secondary));
     transition: width 0.3s ease;
 }
-/* Responsive Adjustments */
-@media (max-height: 800px) {
-    #app {
-        height: 95vh;
-        padding: 20px;
-    }
-    .image-container {
-        width: 380px;
-        height: 250px;
-    }
-    .word-display {
-        font-size: 3.5rem;
-    }
-}
-
-@media (max-width: 768px) {
-    #app {
-        height: auto;
-        min-height: 100vh;
-        border-radius: 0;
-    }
-    .image-container {
-        width: 100%;
-        max-width: 400px;
-    }
-    .grade-grid {
-        grid-template-columns: 1fr;
-    }
-}
+/* Game Stats */
 .game-stats {
     display: flex;
     gap: 15px;
@@ -348,3 +360,159 @@ h1, h2, h3 {
 .stat-item.correct { color: var(--success); }
 .stat-item.wrong { color: #ef4444; }
 .stat-item.counter { color: var(--primary); padding-left: 10px; border-left: 2px solid #eee; }
+
+/* Responsive Adjustments */
+@media (max-width: 1024px) {
+    #app {
+        height: auto;
+        min-height: 95vh;
+        padding: 30px;
+    }
+    .word-display {
+        font-size: 4rem;
+    }
+    .image-container {
+        width: 400px;
+        height: 260px;
+    }
+    .boxes-container {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .home-title { font-size: 3rem; }
+    .home-subtitle { font-size: 1.1rem; }
+    .game-room-card { font-size: 1.5rem; }
+    .home-buttons-container .btn { min-width: 150px; }
+    #app {
+        height: auto;
+        min-height: 100vh;
+        border-radius: 0;
+        padding: 20px;
+    }
+    .image-container {
+        width: 100%;
+        max-width: 400px;
+        height: auto;
+        aspect-ratio: 3/2;
+    }
+    .grade-grid {
+        grid-template-columns: 1fr;
+    }
+    .word-display {
+        font-size: 3rem;
+    }
+    .translation {
+        font-size: 1.5rem;
+    }
+    .speaker-btn {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+    }
+    .elkonin-box {
+        width: 55px;
+        height: 75px;
+        font-size: 2.2rem;
+    }
+    .draggable-letter {
+        width: 55px;
+        height: 55px;
+        font-size: 2.2rem;
+    }
+    .sentence-display {
+        font-size: 2rem;
+    }
+    .sentence-translation {
+        font-size: 1.2rem;
+    }
+    .game-options {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .home-title { font-size: 2.5rem; }
+    .home-subtitle { font-size: 1rem; }
+    .game-room-card { font-size: 1.2rem; min-height: 60px; }
+    .home-buttons-container .btn { min-width: 100%; margin: 5px auto; }
+    #app {
+        padding: 15px;
+    }
+    .word-display {
+        font-size: 2.2rem;
+    }
+    .translation {
+        font-size: 1.2rem;
+    }
+    .speaker-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+    .boxes-container {
+        gap: 8px;
+        margin: 20px 0;
+    }
+    .elkonin-box {
+        width: 40px;
+        height: 55px;
+        font-size: 1.8rem;
+        border-width: 3px;
+        border-radius: 10px;
+    }
+    .letters-container {
+        gap: 8px;
+    }
+    .draggable-letter {
+        width: 40px;
+        height: 40px;
+        font-size: 1.8rem;
+        border-radius: 10px;
+    }
+    .sentence-display {
+        font-size: 1.5rem;
+    }
+    .sentence-translation {
+        font-size: 1rem;
+    }
+    .btn {
+        padding: 12px 24px;
+        font-size: 1rem;
+    }
+    .game-option {
+        padding: 12px;
+        font-size: 1.1rem;
+    }
+    .game-stats {
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        padding: 10px;
+        border-radius: 15px;
+    }
+    .stat-item.counter {
+        padding-left: 0;
+        border-left: none;
+        border-top: 2px solid #eee;
+        padding-top: 5px;
+        margin-top: 5px;
+    }
+}
+
+@media (max-height: 800px) and (min-width: 769px) {
+    #app {
+        height: 95vh;
+        padding: 20px;
+    }
+    .image-container {
+        width: 380px;
+        height: 250px;
+    }
+    .word-display {
+        font-size: 3.5rem;
+    }
+}

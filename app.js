@@ -166,22 +166,22 @@ function renderScreen() {
         // Home Screen
         screenDiv.innerHTML = `
             <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100%;">
-                <h1 style="font-size: 4rem; color: var(--primary); margin-bottom: 10px; background: linear-gradient(45deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">LingoBox v2.0</h1>
-                <p style="font-size: 1.4rem; color: var(--text-light); margin-bottom: 40px; font-weight: 500;">Geleceğin Kelime Öğrenme Platformu</p>
+                <h1 class="home-title">LingoBox v2.0</h1>
+                <p class="home-subtitle">Geleceğin Kelime Öğrenme Platformu</p>
                 
-                <div class="grade-grid" style="grid-template-columns: repeat(4, 1fr);">
+                <div class="grade-grid">
                     <div class="grade-card" onclick="selectGrade(5)">5. Sınıf</div>
                     <div class="grade-card" onclick="selectGrade(6)">6. Sınıf</div>
                     <div class="grade-card" onclick="selectGrade(7)">7. Sınıf</div>
                     <div class="grade-card" onclick="selectGrade(8)">8. Sınıf</div>
-                    <div class="grade-card" style="grid-column: 1 / -1; background: linear-gradient(135deg, var(--secondary), #f43f5e); color: white; min-height: 80px; font-size: 2rem;" onclick="goToPhase(20)">🎮 Oyun Odasına Giriş</div>
+                    <div class="grade-card game-room-card" onclick="goToPhase(20)">🎮 Oyun Odasına Giriş</div>
                 </div>
                 
-                <div style="margin-top: 50px; display: flex; gap: 20px; justify-content: center; width: 100%;">
-                    <button class="btn" style="background: ${musicEnabled ? 'var(--secondary)' : '#94a3b8'}; min-width: 200px;" onclick="toggleMusic()">
+                <div class="home-buttons-container">
+                    <button class="btn" style="background: ${musicEnabled ? 'var(--secondary)' : '#94a3b8'};" onclick="toggleMusic()">
                         ${musicEnabled ? '🔊 Müzik Açık' : '🔇 Müzik Kapalı'}
                     </button>
-                    <button class="btn" style="background: #475569; min-width: 200px;" onclick="teacherLogin()">
+                    <button class="btn" style="background: #475569;" onclick="teacherLogin()">
                         👨‍🏫 Öğretmen Girişi
                     </button>
                 </div>
@@ -754,6 +754,50 @@ function setupElkonin(word) {
             e.dataTransfer.setData('id', letter.id);
         });
         
+        // Touch event support for mobile
+        let startX, startY;
+        letter.addEventListener('touchstart', e => {
+            const touch = e.touches[0];
+            startX = touch.clientX;
+            startY = touch.clientY;
+            letter.style.zIndex = '1000';
+            letter.style.transition = 'none';
+        });
+
+        letter.addEventListener('touchmove', e => {
+            e.preventDefault();
+            const touch = e.touches[0];
+            const dx = touch.clientX - startX;
+            const dy = touch.clientY - startY;
+            letter.style.transform = `translate(${dx}px, ${dy}px) scale(1.1)`;
+        });
+
+        letter.addEventListener('touchend', e => {
+            letter.style.display = 'none'; // Hide to find element below
+            
+            const touch = e.changedTouches[0];
+            const elements = document.elementsFromPoint(touch.clientX, touch.clientY);
+            
+            letter.style.display = '';
+            letter.style.zIndex = '';
+            letter.style.transition = '';
+            letter.style.transform = ''; // Reset position
+            
+            const dropBox = elements.find(el => el.classList.contains('elkonin-box'));
+            
+            if (dropBox && !dropBox.classList.contains('filled')) {
+                if (char === dropBox.dataset.char) {
+                    dropBox.innerText = char;
+                    dropBox.classList.add('filled');
+                    letter.style.visibility = 'hidden';
+                    checkElkoninComplete(word);
+                } else {
+                    dropBox.style.borderColor = 'red';
+                    setTimeout(() => dropBox.style.borderColor = 'var(--primary-light)', 500);
+                }
+            }
+        });
+
         lettersContainer.appendChild(letter);
     });
 }
